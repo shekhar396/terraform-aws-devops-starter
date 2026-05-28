@@ -1,28 +1,36 @@
 # terraform-aws-devops-starter
 
-Production-oriented Terraform AWS starter repository for building reusable, modular, and multi-environment cloud infrastructure.
+Production-oriented Terraform repository for building reusable, modular, and multi-environment AWS infrastructure.
 
-This project is designed as a clean DevOps portfolio foundation: simple enough for beginners to understand, structured enough to grow into production-grade infrastructure over time.
+This project defines a scalable infrastructure baseline for teams that need operational consistency, environment standardization, and reproducible AWS architecture managed through Terraform.
 
 ## Project Overview
 
-`terraform-aws-devops-starter` provides a professional repository layout for AWS infrastructure as code using Terraform. The initial commit intentionally creates the architecture, documentation, and module boundaries without provisioning live infrastructure.
+`terraform-aws-devops-starter` provides a structured foundation for AWS infrastructure as code using Terraform. It establishes module boundaries, environment entry points, version constraints, and documentation conventions before introducing live cloud resources.
 
-The repository is organized around reusable modules and environment-specific entry points so future work can introduce real AWS resources safely and incrementally.
+The repository is organized around reusable modules and environment-specific configuration so infrastructure can be expanded in controlled increments while preserving reviewability, repeatability, and separation between shared logic and deployment context.
+
+## Real-World Problems This Project Solves
+
+This repository addresses common operational problems in AWS environments: infrastructure drift, repeated manual configuration, inconsistent development and production environments, security misconfiguration, deployment inconsistency, and limited infrastructure reproducibility. Its module-first structure and environment separation provide a foundation for standardized provisioning, safer change review, stronger governance, and lower operational risk as teams and services scale.
+
+## Detailed Use Cases
+
+See [docs/REAL_WORLD_USE_CASES.md](docs/REAL_WORLD_USE_CASES.md) for detailed operational scenarios and engineering use cases.
 
 ## Goals
 
-- Establish a clean GitHub-ready Terraform repository structure.
-- Support multiple environments such as `dev` and `prod`.
-- Encourage reusable AWS infrastructure modules.
+- Establish a production-oriented Terraform repository structure.
+- Support standardized multi-environment infrastructure such as `dev` and `prod`.
+- Define reusable AWS infrastructure modules.
 - Keep environment configuration separate from shared module logic.
-- Follow Terraform and DevOps best practices from the beginning.
-- Provide recruiter-friendly documentation that clearly communicates intent.
-- Create a foundation that can scale from beginner learning to advanced AWS patterns.
+- Support reviewable, version-controlled infrastructure changes.
+- Provide a foundation for scalable DevOps and platform engineering workflows.
+- Create a cloud governance baseline that can evolve with operational requirements.
 
 ## Planned Infrastructure
 
-This repository is prepared for the following AWS infrastructure components:
+This repository is structured to support the following AWS infrastructure components:
 
 - VPC with public and private subnets
 - Internet Gateway and route tables
@@ -40,21 +48,21 @@ No infrastructure is created yet. The current repository state is scaffolding on
 
 ```text
 terraform-aws-devops-starter/
-├── environments/
-│   ├── dev/
-│   └── prod/
-├── modules/
-│   ├── vpc/
-│   ├── ec2/
-│   ├── security-group/
-│   ├── alb/
-│   └── nat-gateway/
-├── docs/
-├── screenshots/
-├── .gitignore
-├── README.md
-├── versions.tf
-└── providers.tf
+|-- environments/
+|   |-- dev/
+|   `-- prod/
+|-- modules/
+|   |-- vpc/
+|   |-- ec2/
+|   |-- security-group/
+|   |-- alb/
+|   `-- nat-gateway/
+|-- docs/
+|-- screenshots/
+|-- .gitignore
+|-- README.md
+|-- versions.tf
+`-- providers.tf
 ```
 
 ## Folder Structure Explanation
@@ -62,8 +70,8 @@ terraform-aws-devops-starter/
 | Path | Purpose |
 | --- | --- |
 | `environments/` | Contains environment-specific Terraform entry points such as `dev` and `prod`. |
-| `environments/dev/` | Intended for lower-risk development infrastructure configuration. |
-| `environments/prod/` | Intended for production infrastructure configuration with stricter controls. |
+| `environments/dev/` | Intended for development infrastructure configuration and lower-risk validation. |
+| `environments/prod/` | Intended for production infrastructure configuration with stricter operational controls. |
 | `modules/` | Contains reusable Terraform modules shared across environments. |
 | `modules/vpc/` | Planned network foundation module for VPC, subnets, route tables, and gateways. |
 | `modules/ec2/` | Planned compute module for EC2 instances and related configuration. |
@@ -71,7 +79,7 @@ terraform-aws-devops-starter/
 | `modules/alb/` | Planned module for Application Load Balancer resources. |
 | `modules/nat-gateway/` | Planned module for managed outbound internet access from private subnets. |
 | `docs/` | Design notes, architecture decisions, and operational runbooks. |
-| `screenshots/` | Architecture diagrams, Terraform outputs, and portfolio screenshots. |
+| `screenshots/` | Architecture diagrams, Terraform outputs, and implementation screenshots. |
 | `versions.tf` | Defines Terraform and provider version constraints for predictable execution. |
 | `providers.tf` | Configures the AWS provider and default region. |
 
@@ -80,7 +88,7 @@ terraform-aws-devops-starter/
 - Version constraints for Terraform and the AWS provider.
 - Modular layout with separate folders for each infrastructure concern.
 - Environment-first structure for development and production isolation.
-- Comments explaining why starter configuration exists.
+- Comments explaining the purpose of scaffolded configuration.
 - `.gitignore` rules based on official Terraform recommendations.
 - No committed state files, variable secret files, local plans, or CLI-specific files.
 - Placeholder modules that define structure before resources are introduced.
@@ -90,7 +98,7 @@ terraform-aws-devops-starter/
 - Terraform `>= 1.5`
 - HashiCorp AWS provider `~> 5.0`
 - AWS region `ap-southeast-1`
-- Git and GitHub-oriented repository conventions
+- Git and GitHub-oriented review workflows
 - Infrastructure as Code practices
 
 ## Roadmap
@@ -108,9 +116,9 @@ terraform-aws-devops-starter/
 
 ## Status
 
-Current status: repository initialized.
+Current status: infrastructure scaffold initialized.
 
-The project currently contains the professional folder structure, root Terraform version/provider configuration, placeholder modules, and starter documentation. It does not create AWS resources yet.
+The project currently contains the repository structure, root Terraform version/provider configuration, placeholder modules, and supporting documentation. It does not create AWS resources yet.
 
 ## Future Enhancements
 
@@ -127,7 +135,7 @@ The project currently contains the professional folder structure, root Terraform
 
 ## Getting Started
 
-Install Terraform and configure AWS credentials before adding infrastructure:
+Before adding infrastructure, confirm Terraform and AWS credentials are available:
 
 ```bash
 terraform version
@@ -140,4 +148,4 @@ Format Terraform files after each change:
 terraform fmt -recursive
 ```
 
-The repository is intentionally scaffold-only at this stage. Add resources module by module and validate each environment independently.
+The repository is intentionally scaffold-only at this stage. Add infrastructure module by module and validate each environment independently before promoting changes.
